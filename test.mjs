@@ -37,10 +37,10 @@ console.log(await page.locator('#text').innerText())
 await page.evaluate(async()=>{await document.fonts.load('72px Amiri','محمد')})
 const ar=await page.evaluate(()=>{const c=document.createElement('canvas');c.width=1200;c.height=510;const x=c.getContext('2d');x.fillStyle='white';x.fillRect(0,0,1200,510);x.fillStyle='black';x.font='80px Amiri';x.textAlign='center';['احمد بن محمد','اقرار و اعتراف','طلب و حکم'].forEach((s,i)=>x.fillText(s,600,130+i*145));return c.toDataURL().split(',')[1]})
 fs.writeFileSync('bench/ar.png',Buffer.from(ar,'base64'))
-await upload(['bench/ar.png'],'fas')
+await upload(['bench/ar.png'],'dual')
 assert((await page.locator('.word').count())>0)
 await page.click('[data-mode=source]');console.log(await page.locator('#text').innerText())
-assert.equal(errors.length,0);console.log('OK')
+await page.selectOption('#notice select','1');await page.selectOption('#notice select','2');assert.equal(errors.length,0);console.log('OK')
 }finally{await browser.close()}
 
 

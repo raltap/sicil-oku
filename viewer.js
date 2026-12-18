@@ -65,33 +65,50 @@ export async function raster(p){
  page.cleanup()
  }else{
  const im=await createImageBitmap(p.file)
- const s=Math.min(3,2800/Math.max(im.width,im.height)),w=im.width*s,h=im.height*s
+ const s=Math.min(p.lang==='dual'&&im.width>im.height*6?1:p.lang==='dual'?1.5:3,2800/Math.max(im.width,im.height)),w=im.width*s,h=im.height*s
  canvas.width=p.angle%180?h:w;canvas.height=p.angle%180?w:h
  c.fillStyle='#fff';c.fillRect(0,0,canvas.width,canvas.height)
  c.translate(canvas.width/2,canvas.height/2);c.rotate(p.angle*Math.PI/180);c.drawImage(im,-w/2,-h/2,w,h);im.close()
  }
  return canvas
 }
-let worker,language
-export async function recognize(canvas,p,progress){
- if(!worker||language!==p.lang){
+import {chooseText} from './consensus.js'
+const workers=new Map()
+async function runOCR(input,lang,psm,progress){
+ let worker=workers.get(lang)
+ if(!worker){
   const {createWorker}=await import('tesseract.js')
-  if(worker)await worker.terminate()
-  worker=null
+  if(workers.size>=2){
+   const first=workers.keys().next().value
+   await workers.get(first).terminate()
+   workers.delete(first)
+  }
   const path=new URL('ocr/',location.href).href
-  worker=await createWorker(p.lang,1,{workerPath:path+'worker.min.js',langPath:path.slice(0,-1),corePath:path+'core.js',workerBlobURL:false,logger:e=>{if(e.status==='recognizing text')worker?.progress?.(e.progress)}})
-  language=p.lang
+  worker=await createWorker(lang,1,{workerPath:path+'worker.min.js',langPath:path.slice(0,-1),corePath:path+'core.js',workerBlobURL:false,logger:e=>{if(e.status==='recognizing text')worker?.progress?.(e.progress)}})
+  workers.set(lang,worker)
  }
  worker.progress=progress
+ await worker.setParameters({tessedit_pageseg_mode:psm})
+ const result=(await worker.recognize(input)).data
+ return {score:result.confidence,text:result.text.replace(/[\u200e\u200f]/g,'').trim()}
+}
+export async function recognize(canvas,p,progress){
  const copy=document.createElement('canvas')
- const pad=35;copy.width=canvas.width+pad*2;copy.height=canvas.height+pad*2
+ const single=canvas.width>canvas.height*6
+ const pad=single?0:35
+ copy.width=canvas.width+pad*2;copy.height=canvas.height+pad*2
  const ctx=copy.getContext('2d')
  ctx.fillStyle='white';ctx.fillRect(0,0,copy.width,copy.height)
- ctx.filter='grayscale(1) contrast('+ (p.strong?'190':'120')+'%)'
+ if(p.strong||p.lang!=='dual')ctx.filter='grayscale(1) contrast('+ (p.strong?'190':'120')+'%)'
  ctx.drawImage(canvas,pad,pad)
- await worker.setParameters({tessedit_pageseg_mode:canvas.width>canvas.height*6?'7':p.block?'6':'3'})
- const result=(await worker.recognize(copy)).data
- p.score=result.confidence
- p.ar=result.text.replace(/[\u200e\u200f]/g,'').trim()
+ const psm=single?'7':p.block?'6':'3'
+ if(p.lang==='dual'){
+  const a=await runOCR(copy,'fas',psm,x=>progress(x*.5))
+  const b=await runOCR(copy,'ara+fas',!a.text&&psm==='3'?'6':psm,x=>progress(.5+x*.5))
+  p.ar=!a.text||!b.text?a.text||b.text:chooseText(a.text,b.text)
+  p.variant=0;p.variants=[p.ar,a.text,b.text];p.score=Math.min(a.score,b.score)
+ }else{
+ const r=await runOCR(copy,p.lang,psm,progress)
+ p.score=r.score;p.ar=r.text
+ }
 }
-

@@ -1,3 +1,4 @@
+import {chooseText} from './consensus.js'
 import fs from 'node:fs'
 import {createWorker} from 'tesseract.js'
 import {translate,norm} from './engine.js'
@@ -13,9 +14,9 @@ function distance(a,b){
  }
  return prev[b.length]
 }
-for(const lang of ['ara','fas','ara+fas']){
+for(const lang of ['ara','fas','ara+fas','dual']){
  let predictions={}
- if(fs.existsSync('bench/'+prefix+lang+'.json'))predictions=read(prefix+lang)
+ if(lang==='dual'){const a=read(prefix+'fas'),b=read(prefix+'ara+fas');for(const [id] of refs)predictions[id]=chooseText(a[id],b[id])}else if(fs.existsSync('bench/'+prefix+lang+'.json'))predictions=read(prefix+lang)
  else {
  const w=await createWorker(lang,1,{langPath:'public/ocr',cacheMethod:'none'})
  await w.setParameters({tessedit_pageseg_mode:'7'})
@@ -32,4 +33,6 @@ for(const lang of ['ara','fas','ara+fas']){
  console.log(lang,part.length,{d,n,cer:100*d/n,exact})
  }
 }
+
+
 

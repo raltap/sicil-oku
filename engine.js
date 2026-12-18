@@ -135,7 +135,7 @@ export function translate(s,mode){
  s=translate(s,'latin')
  s=s.replace(/(\p{Lu}\p{Ll}+)\s+(?:bin|ibn|b\.)\s+(\p{Lu}\p{Ll}+)([’'](?:a|e|ın|in|un|ün))?/gu,(_,child,father,end)=>{
  const hard=/[aıou][^aeıioöuü]*$/iu.test(child)
- return father+' oğlu '+child+(end?'’'+(end.length===2?(hard?'a':'e'):(hard?'ın':'in')):'')
+ return father+' oğlu '+child+(end?'’'+(end.length===2?(/[aeıioöuü]$/iu.test(child)?'y':'')+(hard?'a':'e'):(/[aeıioöuü]$/iu.test(child)?'n':'')+(hard?'ın':'in')):'')
  }).replace(/s[âa]kin olan/giu,'oturan')
  }
  const arr=split(s)

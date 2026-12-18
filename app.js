@@ -41,6 +41,15 @@ function reading(){
  for(const el of document.querySelectorAll('[data-mode]'))el.classList.toggle('on',el.dataset.mode===mode)
  $('notice').textContent=sample()?'':p.error||(!p.done?p.status||'Sırada…':(p.direct?'PDF metni':p.score<55?'Düşük tanıma güveni':'Otomatik okuma')+' · '+(mode==='modern'?'Sözlük taslağı, cümle çevirisi eksik olabilir.':'Köşeli ayraçlar tahminleri gösterir. El yazısı güvenilir değil.'))
  $('again').hidden=sample()||!p.done
+ if(p.variants&&p.done){
+ const select=document.createElement('select')
+ select.setAttribute('aria-label','Okuma önerileri')
+ const labels=['Birleşik okuma','1. okuma','2. okuma']
+ p.variants.forEach((v,i)=>{const opt=new Option(labels[i],i);opt.disabled=!v;select.add(opt)})
+ select.value=p.variant
+ select.onchange=()=>{p.variant=Number(select.value);p.ar=p.variants[p.variant];reading()}
+ $('notice').prepend(select)
+ }
  $('download').disabled=!sample()&&pages.some(q=>!q.done)
  $('copy').disabled=!p.ar
  const body=$('text');body.scrollTop=0
@@ -115,7 +124,7 @@ function choose(dropped){
  $('files').onchange=e=>{if(e.target.files.length)set([...e.target.files])}
  if(dropped)set(dropped)
 }
-function settings(){return '<label>Yazı türü<select id="lang"><option value="fas">Osmanlıca · Arap harfli</option><option value="tur">Türkçe · Latin harfli</option><option value="ara">Arapça</option><option value="ara+fas">Arapça + Farsça</option></select></label><label><input type="checkbox" id="strong"> Kontrastı artır</label><label><input type="checkbox" id="block"> Tek metin bloğu olarak oku</label>'}
+function settings(){return '<label>Yazı türü<select id="lang"><option value="dual">Osmanlıca · İki okumayı karşılaştır</option><option value="fas">Osmanlıca · Hızlı</option><option value="tur">Türkçe · Latin harfli</option><option value="ara">Arapça</option><option value="ara+fas">Arapça + Farsça</option></select></label><label><input type="checkbox" id="strong"> Kontrastı artır</label><label><input type="checkbox" id="block"> Tek metin bloğu olarak oku</label>'}
 async function load(files,lang,strong,block){
  dlg.close();active=true;const items=[]
  toast('Belgeler açılıyor…')
@@ -134,7 +143,7 @@ $('again').onclick=()=>{
  const p=current()
  modal('Sayfayı tekrar oku',settings()+'<button id="retry" class="primary full">Yeniden tanı</button>')
  $('lang').value=p.lang;$('strong').checked=p.strong;$('block').checked=p.block
- $('retry').onclick=()=>{Object.assign(p,{ar:'',done:false,direct:false,force:true,error:'',lang:$('lang').value,strong:$('strong').checked,block:$('block').checked});dlg.close();processPages([p])}
+ $('retry').onclick=()=>{Object.assign(p,{ar:'',variants:null,done:false,direct:false,force:true,error:'',lang:$('lang').value,strong:$('strong').checked,block:$('block').checked});dlg.close();processPages([p])}
 }
 $('rotate').onclick=()=>{
  const p=current()

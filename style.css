@@ -8,3 +8,4 @@ dialog{width:min(92%,520px);max-height:90dvh;border:0;border-radius:16px;padding
 @media(max-width:540px){.tools b,.bar strong svg{display:none}nav .tools{gap:1px;font-size:13px}nav button{gap:4px;padding:5px}nav svg{width:16px}.actions{width:100%;gap:9px}.actions button{flex:1;font-size:14px}.top{gap:14px;margin:20px 0 14px}#name{font-size:13px}#modes{font-size:13px;gap:12px}.line small{font-size:11px}.line{gap:9px}#text{font-size:17px}.bar{padding:0 10px}.bar strong{font-size:13px}#percent{min-width:40px;font-size:13px}footer{font-size:12px}.links{gap:8px}.links a{font-size:12px}#meaning{margin:6px 10px 13px}}
 
 .unknown{color:#9a5421;text-decoration:underline dotted}
+#notice select{padding:3px;margin:0 8px 3px 0;border:1px solid #dfcba6;border-radius:4px;background:white}

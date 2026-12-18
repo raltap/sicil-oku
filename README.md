@@ -27,3 +27,5 @@ Tarayıcı testi için `npx playwright install chromium` ve `node test.mjs https
 Büyütülmüş ve kontrastı artırılmış satırlarda Farsça modelin son CER değeri %51,35 (2332 / 4541). Tam eşleşen satır yok. Bu ölçüm Türkçe çeviri doğruluğu değildir.
 
 Yeniden çalıştırmak için Python 3, requests ve Pillow ile `python collect.py`, `python augment.py`, `node prepare.mjs`, `node evaluate.mjs`, `node evaluate.mjs zoom`. bench klasöründeki tahminler tekrar kullanılır. Sözlüğün kaynaklardan tekrar üretilmesi için `python dictionary.py` kullanılabilir. Kaynakların güncellenmesi sayıları değiştirebilir.
+
+İki okumanın karşılaştırılması da denenmiştir. Büyütülmeyen 100 satırda sözcük ve kalıp eşleşmesine göre seçilen sonuç %50,67 CER (2301 / 4541) vermiştir. İlk 50 satırdaki %55,80 ile birlikte tüm 150 satır için %52,25 (3431 / 6566). Tek başına Farsça, 150 satır toplamında %52,24 (3430 / 6566). Bu nedenle birleşik modun genel olarak daha doğru olduğu söylenemez. İki okuma arasında sayfa bazında geçiş yapılabilir.
