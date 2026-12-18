@@ -6,3 +6,4 @@ public/
 *.pdf
 .env*
 bench/
+__pycache__/

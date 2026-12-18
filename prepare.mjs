@@ -14,3 +14,7 @@ fs.writeFileSync(dir+'kaynaklar.txt',fs.readFileSync('NOTLAR.md'))
 
 
 
+copy('onnxruntime-web/dist/ort-wasm-simd-threaded.wasm','ocr/ort-wasm-simd-threaded.wasm')
+copy('onnxruntime-web/dist/ort-wasm-simd-threaded.mjs','ocr/ort-wasm-simd-threaded.mjs')
+for(const f of fs.readdirSync('model'))fs.writeFileSync(dir+'ocr/'+f,fs.readFileSync('model/'+f))
+for(const f of fs.readdirSync('attribution'))fs.writeFileSync(dir+'licenses/'+f,fs.readFileSync('attribution/'+f))

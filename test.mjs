@@ -10,8 +10,12 @@ page.on('response',r=>{if(r.status()>=400)console.log(r.status(),r.url())})
 await page.goto(process.argv[2]||'http://127.0.0.1:4873/',{waitUntil:'networkidle'})
 await page.waitForSelector('.word')
 await page.screenshot({path:'bench/desk.png'})
-await page.getByText('deynim',{exact:true}).click()
+await page.locator('.hit[title="deynim"]').click()
 assert.match(await page.locator('#meaning').innerText(),/borcum/)
+await page.locator('#text').getByText('deynim',{exact:true}).click()
+assert.match(await page.locator('#meaning').innerText(),/borcum/)
+await page.getByText('ikrâr',{exact:true}).first().click()
+assert.equal(await page.locator('.hit.chosen').getAttribute('title'),'ikrâr')
 await page.locator('#next').click()
 await page.locator('[data-mode=modern]').click()
 assert.match(await page.locator('#text').innerText(),/kefil/)
@@ -30,8 +34,12 @@ async function upload(list,lang){
 }
 await upload(['bench/type.png','bench/read.pdf'],'tur')
 assert.match(await page.locator('#text').innerText(),/Ahmed/)
+await page.locator('.hit[title="Ahmed"]').click()
+assert.equal(await page.locator('.word.selected').innerText(),'Ahmed')
 await page.click('#next')
 assert.match(await page.locator('#text').innerText(),/Mehmed/)
+await page.locator('.hit[title="Mehmed"]').click()
+assert.equal(await page.locator('.word.selected').innerText(),'Mehmed')
 await page.click('[data-mode=modern]')
 console.log(await page.locator('#text').innerText())
 await page.evaluate(async()=>{await document.fonts.load('72px Amiri','محمد')})
@@ -42,5 +50,6 @@ assert((await page.locator('.word').count())>0)
 await page.click('[data-mode=source]');console.log(await page.locator('#text').innerText())
 await page.selectOption('#notice select','1');await page.selectOption('#notice select','2');assert.equal(errors.length,0);console.log('OK')
 }finally{await browser.close()}
+
 
 

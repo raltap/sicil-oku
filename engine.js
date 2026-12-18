@@ -1,4 +1,7 @@
 import {reader} from './reading.js'
+import glosses from './meanings.json' with {type:'json'}
+const supplemental=glosses.map(([t,g])=>['',t,g])
+export const extra=new Set(supplemental)
 import data from './lexicon.json' with {type:'json'}
 export const demo=[
 {
@@ -92,7 +95,76 @@ const terms = `اقرار|ikrâr|Kabul etme, açıkça bildirme|Kişinin kendi a
 ترکه|tereke|miras bırakanın geride kalan mal varlığı
 مرحوم|merhûm|vefat etmiş
 طریق|tarîk|yol
-قروش|guruş|kuruş`.split('\n').map(s=>s.split('|'))
+قروش|guruş|kuruş
+حسين|Hüseyin|Hüseyin
+سليمان|Süleyman|Süleyman
+عبدالله|Abdullah|Abdullah
+مصطفي|Mustafa|Mustafa
+نام|nâm|adlı
+نامنده|nâmında|adında
+نام كمسنه|nâm kimesne|adlı kişi
+كمسنه|kimesne|kişi
+حقنده|hakkında|hakkında
+مزبوره|mezbûre|adı geçen kadın
+مذكوره|mezkûre|adı geçen kadın
+مزبورك|mezbûrun|adı geçenin
+اولور|olur|olur
+اولمق|olmak|olmak
+اولنوب|olunup|yapılıp
+اولسه|olsa|olsa
+اولديغى|olduğu|olduğu
+اولمش|olmuş|olmuş
+بيان|beyân|bildirme
+ايلوب|eyleyüp|yapıp
+ايدوب|edüp|edip
+ايده|ede|etsin
+ايتدى|etti|etti
+اولنمش|olunmuş|yapılmış
+دهى|dahi|de
+دخى|dahi|de
+حضور|huzûr|ön
+قتيل|katîl|öldürülen kişi
+قتل|katl|öldürme
+ضرب|darb|vurma
+جرح|cerh|yaralama
+شهادت|şehâdet|tanıklık
+شاهد|şâhid|tanık
+دعوا|da‘vâ|dava
+محضر|mahzar|huzur
+تقرير|takrîr|beyan
+اثبات|isbât|kanıtlama
+شهرت|şöhret|tanınmışlık
+وجه|vech|biçim
+مزروع|mezrû‘|ekili
+طريق|tarîk|yol
+محله|mahalle|mahalle
+قريه|karye|köy
+مدينه|medîne|şehir
+ساكن|sâkin|oturan
+خاصم|hâsım|karşı taraf
+فتوى|fetvâ|dinî görüş
+موجب|mûceb|gereği
+موجبنه|mûcebine|gereğine
+تاريخ|târîh|tarih
+يوم|yevm|gün
+سنه|sene|yıl
+فى|fî|tarihinde
+بنت|bint|kızı
+ابن|ibn|oğlu
+خان|Han|Han
+آغا|Ağa|Ağa
+بك|Bey|Bey
+شرع|şer‘|şer‘î hukuk
+اوزره|üzre|üzere
+اول|ol|o
+بر|bir|bir
+ايكى|iki|iki
+بونك|bunun|bunun
+ديوب|deyüp|diyerek
+ايچون|içün|için
+ايله|ile|ile
+كيم|kim|ki
+كى|ki|ki`.split('\n').map(s=>s.split('|'))
 const phrases=[
 ['شهود الحال','Şuhûdü’l-hâl','Duruşmada hazır bulunanlar'],
 ['مجلس شرعده','meclis-i şer‘de','mahkemede'],['عند الطلب','inde’t-taleb','istendiğinde'],
@@ -111,7 +183,7 @@ export const isAr=s=>/\p{Script=Arabic}/u.test(s)
 export const split=s=>s.match(/[\p{L}\p{M}\p{N}ـ‌‍]+(?:[-’'‘ʼʻʿʾ][\p{L}\p{M}\p{N}]+)*[‘’ʿ]?|[^\p{L}\p{M}\p{N}]+/gu)||[]
 export function isWord(s){return /[\p{L}\p{N}]/u.test(s)}
 const index=new Map()
-export const rows=[...terms,...phrases,...data]
+export const rows=[...terms,...phrases,...data.filter(r=>!r[1]?.includes("çevirisi gerekiyor")),...supplemental]
 for(const row of rows){
  for(const entry of new Set(row.slice(0,2).filter(Boolean).map(norm))){
   if(!index.has(entry))index.set(entry,[])

@@ -13,3 +13,13 @@ Tesseract.js ve Tesseract OCR, ara / fas / tur verisi, PDF.js • Apache 2.0, ht
 Lucide, Amiri, DM Sans, Source Serif 4 • lisanslar licenses/ dizininde.
 
 forms.json • CC BY-SA 4.0. İngilizce Vikisözlük katkıda bulunanların Osmanlı Türkçesi madde ve çekimlerinden seçilmiş yazım ve okunuşlar. https://kaikki.org/dictionary/Ottoman%20Turkish/
+
+SicilOku yerel tanıma modelleri
+
+Matbu model ve istatistikleri için Tasdemir vd., Automatic Transcription of Ottoman Documents Using Deep Learning, DAS 2024, https://doi.org/10.1007/978-3-031-70442-0_26. AKİS satırları https://huggingface.co/datasets/OttomanNLP/Akis-Ottoman-Dataset (Apache-2.0). Bu projede veri kümesi yeniden bölünmüş ve görüntüler normalize edilmiştir. Bu çalışma özgün makalenin test sonuçlarını tekrarlamaz.
+
+El yazısı modeli ve otomatik seçim için Jonathan Parkes Allen vd., OpenITI MAKHZAN, https://zenodo.org/records/19861912. Osmanlıca alt küme https://huggingface.co/datasets/OttomanNLP/OpenITI-MAKHZAN-Ottoman-Lines. Normalleştirilmiş satırlardan yeniden eğitilen hand.onnx, route.onnx ve hand-words.json, CC BY-NC-SA 4.0 kapsamında eğitim ve araştırma amacıyla paylaşılmıştır. https://creativecommons.org/licenses/by-nc-sa/4.0/ El yazısı modeli kadı sicillerine özel bir doğruluk iddiası taşımaz.
+
+meanings.json • Türkçe açıklamalar TurkOpenDataOrg/Ottoman2Turkish_dictionary, Apache-2.0. Soru ve yanıtlar madde ve tanım biçimine dönüştürüldü. https://huggingface.co/datasets/TurkOpenDataOrg/Ottoman2Turkish_dictionary
+readings.json • Kotek37/Turkish-ottoman-1m, CC BY-NC 4.0 https://creativecommons.org/licenses/by-nc/4.0/. Eşit uzunluktaki kelime dizilerinden sık ve baskın eşleşmeler seçildi. Modern kelimelerden gelen okunuşların tarihî belgelerde hatalı olabileceğini dikkate alın. https://huggingface.co/datasets/Kotek37/Turkish-ottoman-1m
+ONNX Runtime Web • Microsoft, MIT. Lisanslar licenses/ dizinindedir. Proje, eğitim amaçlı deneysel bir çalışmadır.
