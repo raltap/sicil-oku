@@ -1,0 +1,8 @@
+node_modules/
+dist/
+public/
+*.jsonl
+*.png
+*.pdf
+.env*
+bench/

@@ -1,0 +1,23 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SicilOku · Osmanlıca okuma masası</title><meta name="description" content="Osmanlıca sicilleri tarayıcınızda inceleyin. Fotoğraftan ve PDF’den yazı tanıma, çeviri yazı ve Türkçe sözlük."><link rel="icon" type="image/svg+xml" href="./seal.svg"></head>
+<body><header><nav>
+<a class="brand" href="./"><img src="./seal.svg" alt="">SicilOku</a>
+<div class="tools"><button id="dict"><i data-lucide="book-open"></i>Sözlük</button><button id="refs"><i data-lucide="landmark"></i>İSAM<span> kaynakları</span></button><b></b><button id="help" title="Nasıl çalışır?"><i data-lucide="circle-help"></i><span>Nasıl çalışır?</span></button></div>
+</nav></header>
+<main><section class="top"><div><h1>Okuma masası</h1><p id="name"></p></div><div class="actions"><button id="download" class="outline"><i data-lucide="download"></i>Dışa aktar</button><button id="upload" class="primary"><i data-lucide="upload"></i>Belge yükle</button></div></section>
+<div class="grid">
+<section class="card viewer">
+<div class="bar"><strong><i data-lucide="scan"></i>Belge görüntüsü</strong><div class="tools"><button id="minus" title="Uzaklaştır"><i data-lucide="minus"></i></button><button id="percent" title="Sığdır">100%</button><button id="plus" title="Yakınlaştır"><i data-lucide="plus"></i></button><b></b><button id="rotate" title="Sağa döndür"><i data-lucide="rotate-cw"></i></button><button id="expand" title="Genişlet"><i data-lucide="maximize"></i></button></div></div>
+<div id="stage"><div id="mat"><canvas id="picture"></canvas></div></div>
+<div class="bottom"><button id="prev" title="Önceki"><i data-lucide="chevron-left"></i></button><label><span id="kind">Örnek</span> <select id="pages" aria-label="Sayfa"></select><span id="total"></span></label><button id="next" title="Sonraki"><i data-lucide="chevron-right"></i></button><button id="again" title="Tanıma ayarları"><i data-lucide="scan-text"></i> Tekrar oku</button></div>
+</section>
+<section class="card reading">
+<div class="bar"><div id="modes"><button data-mode="latin">Çeviri yazı</button><button data-mode="modern">Günümüz Türkçesi</button><button data-mode="source">Asıl yazı</button></div><div class="tools"><button id="copy" title="Metni kopyala"><i data-lucide="copy"></i></button></div></div>
+<div id="notice"></div><div id="text"></div>
+<div id="meaning"></div>
+</section></div>
+<footer><span><i data-lucide="shield-check"></i>Belgeleriniz yalnızca cihazınızda işlenir.</span><button id="examples"><i data-lucide="files"></i>Örnek belgelere dön</button><button id="about">Yöntem ve kaynaklar<i data-lucide="arrow-up-right"></i></button></footer>
+</main>
+<input hidden type="file" id="files" multiple accept="image/jpeg,image/png,image/webp,image/avif,image/bmp,application/pdf,.pdf">
+<dialog><div class="bar"><h2></h2><button id="close" title="Kapat"><i data-lucide="x"></i></button></div><div id="content"></div></dialog>
+<div id="toast" role="status"></div><div id="drop">Belgeleri buraya bırakın</div>
+<script type="module" src="./app.js"></script></body></html>
